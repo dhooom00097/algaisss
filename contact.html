@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>اتصل بنا | ذهبـيــات</title>
+
+  <style>
+   :root{
+  --bg:#0a0a0f;
+  --bg2:#121218;
+  --card: rgba(255,255,255,.04);
+  --line: rgba(255,255,255,.12);
+  --text:#f5f1e8;
+  --muted: rgba(245,241,232,.68);
+
+  --gold:#d4af37;
+  --gold2:#f2d27a;
+  --gold-light:#ffeaa7;
+
+  --glow: 0 0 0 3px rgba(212,175,55,.15);
+  --shadow: 0 20px 60px rgba(0,0,0,.55);
+  --radius: 20px;
+}
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "SF Pro Display", "Segoe UI", Tahoma, Arial;
+      background:
+        radial-gradient(1400px 800px at 15% 8%, rgba(212,175,55,.08), transparent 60%),
+        radial-gradient(1000px 700px at 92% 15%, rgba(242,210,122,.06), transparent 58%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a{ color:inherit; }
+    .container{ max-width:1200px; margin:0 auto; padding: 0 16px; }
+
+    /* ===== Header ===== */
+    .site-header{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(10,10,15,.80);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .h-wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding: 16px 16px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      text-decoration:none;
+      min-width: 220px;
+    }
+    .brand-mark{
+      width: 46px; 
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(212,175,55,.30), 0 0 0 2px rgba(212,175,55,.15);
+      border: 2px solid rgba(255,255,255,.18);
+      background: linear-gradient(140deg, rgba(212,175,55,.15), rgba(242,210,122,.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .3s ease;
+    }
+    .brand-mark:hover{
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(212,175,55,.40), 0 0 0 3px rgba(212,175,55,.20);
+    }
+    .brand-mark img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-text{ display:flex; flex-direction:column; line-height:1.1; }
+    .brand-name{ font-weight: 800; letter-spacing:.3px; font-size: 15px; }
+    .brand-tag{ font-size: 12px; color: var(--muted); margin-top:3px; }
+
+    .nav{ display:flex; gap:12px; flex:1; justify-content:center; }
+    .nav-link{
+      text-decoration:none;
+      font-size: 14px;
+      color: rgba(245,241,232,.75);
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+    .nav-link:hover, .nav-link.active{
+      border-color: rgba(212,175,55,.25);
+      background: rgba(212,175,55,.09);
+      color: var(--text);
+    }
+
+    .h-actions{ display:flex; gap:12px; align-items:center; }
+    .chip{
+      display:inline-flex; align-items:center; gap:9px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.04);
+      color: rgba(245,241,232,.82);
+      font-size: 14px;
+      cursor:pointer;
+      text-decoration:none;
+      transition:.2s ease;
+      white-space: nowrap;
+    }
+    .chip:hover{
+      background: rgba(255,255,255,.06);
+      transform: translateY(-1px);
+    }
+
+    /* ===== Contact Page ===== */
+    .page-hero{
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .page-hero h1{
+      margin: 0 0 16px;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: .4px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-hero p{
+      margin: 0;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .contact-section{
+      padding: 40px 0 60px;
+    }
+
+    .contact-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.04);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: .3s ease;
+    }
+    .contact-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 25px 70px rgba(0,0,0,.65);
+    }
+
+    .contact-card h2{
+      margin: 0 0 24px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Form Styles */
+    .form-group{
+      margin-bottom: 20px;
+    }
+    .form-label{
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(245,241,232,.85);
+    }
+    .form-input, .form-textarea{
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      transition: .2s ease;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus{
+      border-color: rgba(212,175,55,.35);
+      background: rgba(255,255,255,.07);
+      box-shadow: var(--glow);
+    }
+    .form-textarea{
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-button{
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(212,175,55,.40);
+      background: linear-gradient(140deg, rgba(212,175,55,.32), rgba(242,210,122,.14));
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 10px 30px rgba(212,175,55,.25);
+    }
+    .form-button:hover{
+      transform: translateY(-2px);
+      background: linear-gradient(140deg, rgba(212,175,55,.40), rgba(242,210,122,.18));
+      box-shadow: 0 14px 40px rgba(212,175,55,.35);
+    }
+
+    /* Contact Info */
+    .contact-info-list{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 20px;
+    }
+    .contact-info-item{
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      transition: .2s ease;
+    }
+    .contact-info-item:hover{
+      background: rgba(255,255,255,.05);
+      border-color: rgba(212,175,55,.20);
+    }
+    .contact-icon{
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(212,175,55,.12);
+      border: 1px solid rgba(212,175,55,.25);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .contact-info-content h3{
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .contact-info-content p{
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .contact-info-content a{
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: .2s ease;
+    }
+    .contact-info-content a:hover{
+      color: var(--gold2);
+      text-decoration: underline;
+    }
+
+    /* Map Section */
+    .map-section{
+      margin-top: 40px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.11);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .map-placeholder{
+      width: 100%;
+      height: 400px;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(212,175,55,.15), transparent 60%),
+        linear-gradient(140deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    /* Social Links */
+    .social-links{
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .social-link{
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.04);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+    .social-link:hover{
+      background: rgba(212,175,55,.12);
+      border-color: rgba(212,175,55,.25);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .site-footer{
+      margin-top: 60px;
+      border-top: 1px solid rgba(255,255,255,.11);
+      background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.40));
+      padding: 32px 16px 18px;
+    }
+    .f-wrap{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1.2fr .9fr .9fr;
+      gap: 14px;
+    }
+    .f-card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.04);
+      padding: 18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    }
+    .f-card h3{
+      margin:0 0 12px;
+      font-size: 15px;
+      color: var(--gold-light);
+      letter-spacing:.3px;
+      font-weight: 800;
+    }
+    .f-card p{ margin:0; color: var(--muted); line-height:1.95; font-size: 14px; }
+    .f-links{
+      list-style:none; margin:0; padding:0;
+      display:grid; gap:9px;
+    }
+    .f-links a{
+      text-decoration:none;
+      display:block;
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,.03);
+      color: rgba(245,241,232,.75);
+      transition:.2s ease;
+      font-size: 14px;
+    }
+    .f-links a:hover{
+      border-color: rgba(212,175,55,.25);
+      background: rgba(212,175,55,.10);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .f-badges{ margin-top: 14px; display:flex; gap:9px; flex-wrap:wrap; }
+    .f-badge{
+      display:inline-flex; align-items:center; gap:9px;
+      padding: 9px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.03);
+      font-size: 13px;
+      color: rgba(245,241,232,.75);
+    }
+    .f-contact{ margin-top: 12px; display:grid; gap:9px; }
+    .f-row{ display:flex; gap:11px; font-size: 14px; color: rgba(245,241,232,.75); }
+    .f-row .k{ color: rgba(245,241,232,.52); min-width: 75px; }
+
+    .f-bottom{
+      max-width:1200px;
+      margin: 16px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:11px; flex-wrap:wrap;
+    }
+    .f-pill{
+      display:inline-flex; align-items:center; gap:9px;
+      padding: 9px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.03);
+      color: rgba(245,241,232,.68);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .nav{ display:none; }
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px){
+      .h-wrap{ gap:11px; }
+      .hide-sm{ display:none; }
+      .f-wrap{ grid-template-columns: 1fr; }
+      .page-hero h1{ font-size: 36px; }
+      .page-hero p{ font-size: 16px; }
+      .contact-card{ padding: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="h-wrap">
+      <a class="brand" href="index.html" aria-label="ذهبيات - الصفحة الرئيسية">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="media/Black Gold Modern Ring Jewelry Logo.png" alt="شعار ذهبيات" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">ذهبـيــات</div>
+          <div class="brand-tag">متجر مجوهرات</div>
+        </div>
+      </a>
+
+      <nav class="nav" role="navigation" aria-label="التنقل الرئيسي">
+        <a class="nav-link" href="index.html#categories">الأقسام</a>
+        <a class="nav-link" href="index.html#featured">المميز</a>
+        <a class="nav-link" href="index.html#offers">العروض</a>
+        <a class="nav-link" href="index.html#about">عن المتجر</a>
+        <a class="nav-link active" href="contact.html">اتصل بنا</a>
+      </nav>
+
+      <div class="h-actions">
+        <a class="chip" href="index.html">
+          <span aria-hidden="true">🏠</span>
+          <span class="hide-sm">الرئيسية</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="container">
+        <h1>تواصل معنا</h1>
+        <p>نحن هنا للإجابة على استفساراتك ومساعدتك في اختيار القطعة المثالية. لا تتردد في التواصل معنا</p>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          
+          <!-- Contact Form -->
+          <div class="contact-card">
+            <h2>
+              <span>✉️</span>
+              أرسل رسالة
+            </h2>
+            <form id="contactForm">
+              <div class="form-group">
+                <label class="form-label" for="name">الاسم الكامل</label>
+                <input type="text" id="name" class="form-input" placeholder="أدخل اسمك الكامل" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" class="form-input" placeholder="example@domain.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+966 5X XXX XXXX" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">الموضوع</label>
+                <input type="text" id="subject" class="form-input" placeholder="موضوع الرسالة" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">الرسالة</label>
+                <textarea id="message" class="form-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
+              </div>
+
+              <button type="submit" class="form-button">إرسال الرسالة</button>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="contact-card">
+            <h2>
+              <span>📞</span>
+              معلومات التواصل
+            </h2>
+            
+            <ul class="contact-info-list">
+              <li class="contact-info-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-info-content">
+                  <h3>الهاتف</h3>
+                  <p><a href="tel:+966501234567">+966 50 123 4567</a></p>
+                  <p style="margin-top: 4px; font-size: 13px;">الأحد - الخميس: 9 صباحاً - 9 مساءً</p>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-info-content">
+                  <h3>البريد الإلكتروني</h3>
+                  <p><a href="mailto:info@zahabiyat.sa">info@zahabiyat.sa</a></p>
+                  <p style="margin-top: 4px; font-size: 13px;">سنرد عليك خلال 24 ساعة</p>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-info-content">
+                  <h3>العنوان</h3>
+                  <p>شارع التحلية، حي السليمانية<br />الرياض 12345، المملكة العربية السعودية</p>
+                </div>
+              </li>
+
+              <li class="contact-info-item">
+                <div class="contact-icon">🕒</div>
+                <div class="contact-info-content">
+                  <h3>ساعات العمل</h3>
+                  <p>السبت - الخميس: 10:00 ص - 10:00 م<br />الجمعة: 4:00 م - 10:00 م</p>
+                </div>
+              </li>
+            </ul>
+
+            <h3 style="margin: 24px 0 12px; font-size: 16px; color: var(--gold-light);">تابعنا</h3>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram">📷</a>
+              <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+              <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+              <a href="#" class="social-link" aria-label="Snapchat">👻</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section">
+          <div class="map-placeholder">
+            🗺️ الخريطة - يمكنك إضافة Google Maps هنا
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="f-wrap">
+      <div class="f-card">
+        <h3>عن المتجر</h3>
+        <p>
+          ذهبيات متجر متخصص في المجوهرات الراقية والعصرية.
+          نقدم قطع فريدة بجودة عالية وأسعار منافسة.
+        </p>
+        <div class="f-badges">
+          <div class="f-badge">✓ ضمان الجودة</div>
+          <div class="f-badge">✓ شحن سريع</div>
+          <div class="f-badge">✓ إرجاع مجاني</div>
+        </div>
+      </div>
+
+      <div class="f-card">
+        <h3>روابط سريعة</h3>
+        <ul class="f-links">
+          <li><a href="index.html#categories">الأقسام</a></li>
+          <li><a href="index.html#featured">المنتجات</a></li>
+          <li><a href="index.html#offers">العروض</a></li>
+          <li><a href="contact.html">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <div class="f-card">
+        <h3>تواصل معنا</h3>
+        <div class="f-contact">
+          <div class="f-row">
+            <span class="k">الهاتف:</span>
+            <span>+966 50 123 4567</span>
+          </div>
+          <div class="f-row">
+            <span class="k">البريد:</span>
+            <span>info@zahabiyat.sa</span>
+          </div>
+          <div class="f-row">
+            <span class="k">العنوان:</span>
+            <span>الرياض، السعودية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <div class="f-pill">© 2026 ذهبيات - جميع الحقوق محفوظة</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;">
+        <div class="f-pill">الشروط والأحكام</div>
+        <div class="f-pill">سياسة الخصوصية</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // Form submission
+      const form = document.getElementById('contactForm');
+      if(form){
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const phone = document.getElementById('phone').value;
+          const subject = document.getElementById('subject').value;
+          const message = document.getElementById('message').value;
+
+          // Here you would normally send to server
+          console.log({name, email, phone, subject, message});
+
+          alert('شكراً لتواصلك معنا! سنرد عليك في أقرب وقت ممكن 🌟');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
